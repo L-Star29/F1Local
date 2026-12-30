@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {AIRace,gridCar} from './data/render-driver/ai-race.js';import {installRacingLine} from './data/render-driver/ai-line.js';import {loadRaceWorld} from './race-world.mjs';import {RaceAero} from './race-aero.js';
+const {track,surface}=loadRaceWorld();installRacingLine(track,JSON.parse(fs.readFileSync('data/gb-1948-render-ai-plan.json')));const report=[];
+for(const [skill,count] of [[100,2],[105,1],[110,1],[110,2]]){
+ const race=new AIRace(track,surface,{count,difficulty:skill,aggression:100,profile:'controller',laps:3}),p=gridCar(track,0,surface),aero=new RaceAero(track);race.player.finish=0;const results=race.bots.map(()=>({off:0,times:[],last:0,zones:{},events:[]}));
+ for(let n=0;n<120*360&&race.bots.some(b=>b.finish===null);n++){const t=n/120;aero.update(race.bots.map(b=>({...b,road:surface(b.car),input:{...b.control,autoDrs:true}})),1/120,t,true);race.tick(1/120,t,p);race.bots.forEach((b,i)=>{const r=results[i];const road=surface(b.car);if(road.wheelsOff===4){r.off++;const bin=Math.floor(road.s/50)*50;r.zones[bin]=(r.zones[bin]||0)+1;if(r.events.length<12&&(!r.lastOff||t-r.lastOff>.2))r.events.push({t,s:road.s,speed:b.car.u,offset:road.offset,pass:b.passTarget,lane:b.offset,steer:b.control.steer,brake:b.control.brake});r.lastOff=t;}if(b.completed>r.times.length){r.times.push(t-r.last);r.last=t;}});}
+ const r={skill,count,results};report.push(r);console.log(JSON.stringify(r));
+}
+fs.writeFileSync('analysis/controller-contact-racing.json',JSON.stringify(report,null,2));
+for(const r of report)for(const b of r.results){assert.equal(b.times.length,3);if(process.argv.includes('--check')){assert.equal(b.off,0,JSON.stringify(r));if(r.skill===100)assert.ok(b.times.slice(1).every(t=>t<=97),'100% controller AI must retain sub-1:37 flying laps');}}
+console.log(process.argv.includes('--check')?'PASS: controller 100/105/110% solo and traffic cases stay within track limits.':'Audit: inspect off-track counts in the report; use --check to enforce clean laps.');

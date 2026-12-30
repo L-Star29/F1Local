@@ -1,0 +1,6 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {AIRace,gridCar} from './data/render-driver/ai-race.js';import {installRacingLine} from './data/render-driver/ai-line.js';import {loadRaceWorld} from './race-world.mjs';import {RaceAero} from './race-aero.js';
+const {track,surface}=loadRaceWorld();installRacingLine(track,JSON.parse(fs.readFileSync('data/gb-1948-render-ai-plan.json')));const reports=[];
+for(const skill of [60,80,95,100,110]){const race=new AIRace(track,surface,{count:1,difficulty:skill,laps:3}),b=race.bots[0],p=gridCar(track,0,surface),aero=new RaceAero(track);race.player.finish=0;let off=0,times=[],last=0;
+for(let n=0;n<120*450&&b.finish===null;n++){const t=n/120;aero.update([{...b,road:surface(b.car),input:{...b.control,autoDrs:true}}],1/120,t,true);race.tick(1/120,t,p);if(surface(b.car).wheelsOff===4)off++;if(b.completed>times.length){times.push(t-last);last=t;}}
+const r={skill,times,off,recoveries:b.recoveries};reports.push(r);console.log(JSON.stringify(r));}
+fs.writeFileSync('analysis/keyboard-plan-skill-validation.json',JSON.stringify(reports,null,2));for(const r of reports){assert.equal(r.off,0);assert.equal(r.times.length,3);assert.equal(r.recoveries,0);}

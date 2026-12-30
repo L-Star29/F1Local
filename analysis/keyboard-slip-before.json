@@ -1,0 +1,74 @@
+[
+  {
+    "speed": 25,
+    "event": "steady",
+    "peakBeta": 0.9751903442631302,
+    "peakRear": 2.8577395208648375,
+    "peakYawAcceleration": 0.06122852507940646,
+    "settledSlip": 3.514299237894894e-8
+  },
+  {
+    "speed": 25,
+    "event": "brake-tap",
+    "peakBeta": 0.9569993919720762,
+    "peakRear": 3.289267194194216,
+    "peakYawAcceleration": 1.709668669515323,
+    "settledSlip": 2.4487281999478277e-8
+  },
+  {
+    "speed": 25,
+    "event": "kerb",
+    "peakBeta": 1.0698538185384374,
+    "peakRear": 3.22903830686602,
+    "peakYawAcceleration": 14.654099577652389,
+    "settledSlip": 3.4543024550020594e-8
+  },
+  {
+    "speed": 45,
+    "event": "steady",
+    "peakBeta": 1.7141555230885934,
+    "peakRear": 2.632909269416622,
+    "peakYawAcceleration": 0.00871568644469356,
+    "settledSlip": 6.09044320993211e-8
+  },
+  {
+    "speed": 45,
+    "event": "brake-tap",
+    "peakBeta": 2.227847979562915,
+    "peakRear": 3.326870380566977,
+    "peakYawAcceleration": 1.932926358075422,
+    "settledSlip": 5.25623694682758e-8
+  },
+  {
+    "speed": 45,
+    "event": "kerb",
+    "peakBeta": 1.9382513117626048,
+    "peakRear": 2.930297491941754,
+    "peakYawAcceleration": 13.611528038549386,
+    "settledSlip": 6.086012482285027e-8
+  },
+  {
+    "speed": 70,
+    "event": "steady",
+    "peakBeta": 1.9644488547719086,
+    "peakRear": 2.5817339134956105,
+    "peakYawAcceleration": 0.01556466074326801,
+    "settledSlip": 3.0004797089691294e-8
+  },
+  {
+    "speed": 70,
+    "event": "brake-tap",
+    "peakBeta": 2.6163928804306917,
+    "peakRear": 3.340487521765317,
+    "peakYawAcceleration": 1.9394702372783623,
+    "settledSlip": 3.412557771516849e-8
+  },
+  {
+    "speed": 70,
+    "event": "kerb",
+    "peakBeta": 2.140326332895592,
+    "peakRear": 2.792585466371842,
+    "peakYawAcceleration": 12.849540491013123,
+    "settledSlip": 3.0283098377983124e-8
+  }
+]
